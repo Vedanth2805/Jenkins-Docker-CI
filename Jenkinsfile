@@ -11,20 +11,20 @@ pipeline {
     stages {
         stage('1. Application Build & Test') {
             steps {
-                bat '"C:\\Program Files\\Python313\\python.exe" app.py'
+                bat '"C:\\Python315\\python.exe" app.py'
             }
         }
 
         stage('2. Build & Tag Docker Image') {
             steps {
-                bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t localhost:5001/ved-app:%BUILD_NUMBER% -t localhost:5001/ved-app:latest .'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" build -t localhost:5001/ved-app:%BUILD_NUMBER% -t localhost:5001/ved-app:latest .'
             }
         }
 
         stage('3. Push Image to Registry') {
             steps {
-                bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5001/ved-app:%BUILD_NUMBER%'
-                bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5001/ved-app:latest'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5001/ved-app:%BUILD_NUMBER%'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5001/ved-app:latest'
             }
         }
     }
