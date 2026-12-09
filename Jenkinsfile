@@ -10,20 +10,20 @@ pipeline {
     stages {
         stage('1. Application Build & Test') {
             steps {
-                bat 'python app.py'
+                bat 'C:\\Users\\HP\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe app.py'
             }
         }
 
         stage('2. Build & Tag Docker Image') {
             steps {
-                bat 'docker build -t %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER% -t %REGISTRY%/%IMAGE_NAME%:latest .'
+                bat 'docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest .'
             }
         }
 
         stage('3. Push Image to Registry') {
             steps {
-                bat 'docker push %REGISTRY%/%IMAGE_NAME%:%BUILD_NUMBER%'
-                bat 'docker push %REGISTRY%/%IMAGE_NAME%:latest'
+                bat 'docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
+                bat 'docker push ${REGISTRY}/${IMAGE_NAME}:latest'
             }
         }
     }
