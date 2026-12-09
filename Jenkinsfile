@@ -5,6 +5,7 @@ pipeline {
     environment {
         REGISTRY = "localhost:5001"
         IMAGE_NAME = "ved-app"
+        PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
     }
 
     stages {
@@ -16,14 +17,14 @@ pipeline {
 
         stage('2. Build & Tag Docker Image') {
             steps {
-                bat 'docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest .'
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
         stage('3. Push Image to Registry') {
             steps {
-                bat 'docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}'
-                bat 'docker push ${REGISTRY}/${IMAGE_NAME}:latest'
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
     }
