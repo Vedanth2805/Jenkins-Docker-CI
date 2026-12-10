@@ -11,7 +11,7 @@ pipeline {
     stages {
         stage('1. Application Build & Test') {
             steps {
-                bat '"C:\\Program Files\\Python313\\python.exe" app.py'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" app.py'
             }
         }
 
@@ -23,8 +23,8 @@ pipeline {
 
         stage('3. Push Image to Registry') {
             steps {
-                bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5001/ved-app:%BUILD_NUMBER%'
-                bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5001/ved-app:latest'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5001/ved-app:%BUILD_NUMBER%'
+                bat '"C:\\Users\\STUDENT\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.exe" push localhost:5001/ved-app:latest'
             }
         }
     }
