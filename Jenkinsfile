@@ -5,7 +5,6 @@ pipeline {
     environment {
         REGISTRY = "localhost:5001"
         IMAGE_NAME = "ved-app"
-        PATH = "C:\\Program Files\\Docker\\Docker\\resources\\bin;${env.PATH}"
     }
 
     stages {
